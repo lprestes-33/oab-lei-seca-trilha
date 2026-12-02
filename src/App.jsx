@@ -1,8 +1,9 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookOpen,
   CheckCircle2,
   Circle,
+  Cloud,
   Compass,
   Flame,
   Headphones,
@@ -18,6 +19,8 @@ import {
 import { useSpeech } from './hooks/useSpeech'
 import { AudioPlayerBar } from './components/AudioPlayerBar'
 import { StrategyModal } from './components/StrategyModal'
+import { SyncModal } from './components/SyncModal'
+import { findOrFetchGist, saveGistState } from './utils/gistSync'
 
 const PHASES = [
   {
@@ -52,7 +55,20 @@ export default function App() {
   const [page, setPage] = useState(1)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [strategyOpen, setStrategyOpen] = useState(false)
+  const [syncOpen, setSyncOpen] = useState(false)
   const [autoAdvance, setAutoAdvance] = useState(true)
+
+  const [syncConfig, setSyncConfig] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('oab_sync_config_v1') || '{"token":"","gistId":""}')
+    } catch {
+      return { token: '', gistId: '' }
+    }
+  })
+  const [syncStatus, setSyncStatus] = useState('idle') // idle | syncing | synced | error
+  const [syncError, setSyncError] = useState('')
+  const [lastSyncedAt, setLastSyncedAt] = useState(null)
+  const skipNextPushRef = useRef(false)
 
   const [completed, setCompleted] = useState(() => {
     try {
@@ -89,6 +105,82 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('oab_favorites_v1', JSON.stringify(favorites))
   }, [favorites])
+
+  useEffect(() => {
+    localStorage.setItem('oab_sync_config_v1', JSON.stringify(syncConfig))
+  }, [syncConfig])
+
+  const performSync = useCallback(
+    async (cfg = syncConfig, pushLocalFirst = false) => {
+      if (!cfg?.token) return
+      setSyncStatus('syncing')
+      setSyncError('')
+      try {
+        const { gistId, data: remote } = await findOrFetchGist(cfg.token, cfg.gistId)
+        const mergedCompleted = { ...(remote?.completed || {}), ...completed }
+        const mergedFavorites = { ...(remote?.favorites || {}), ...favorites }
+
+        if (remote && !pushLocalFirst) {
+          skipNextPushRef.current = true
+          setCompleted(mergedCompleted)
+          setFavorites(mergedFavorites)
+        }
+
+        const payload = {
+          completed: mergedCompleted,
+          favorites: mergedFavorites,
+          updatedAt: new Date().toISOString(),
+        }
+        const savedId = await saveGistState(cfg.token, gistId || cfg.gistId, payload)
+        if (savedId && savedId !== cfg.gistId) {
+          setSyncConfig((prev) => ({ ...prev, gistId: savedId }))
+        }
+        setSyncStatus('synced')
+        setLastSyncedAt(Date.now())
+      } catch (err) {
+        setSyncStatus('error')
+        setSyncError(err.message || 'Erro ao sincronizar')
+      }
+    },
+    [syncConfig, completed, favorites],
+  )
+
+  // Initial pull on app open when sync is configured
+  useEffect(() => {
+    if (syncConfig.token) {
+      performSync(syncConfig, false)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  // Debounced auto-push whenever completed or favorites change
+  useEffect(() => {
+    if (!syncConfig.token) return
+    if (skipNextPushRef.current) {
+      skipNextPushRef.current = false
+      return
+    }
+    const timer = setTimeout(async () => {
+      setSyncStatus('syncing')
+      setSyncError('')
+      try {
+        const savedId = await saveGistState(syncConfig.token, syncConfig.gistId, {
+          completed,
+          favorites,
+          updatedAt: new Date().toISOString(),
+        })
+        if (savedId && savedId !== syncConfig.gistId) {
+          setSyncConfig((prev) => ({ ...prev, gistId: savedId }))
+        }
+        setSyncStatus('synced')
+        setLastSyncedAt(Date.now())
+      } catch (err) {
+        setSyncStatus('error')
+        setSyncError(err.message || 'Erro ao salvar na nuvem')
+      }
+    }, 1200)
+    return () => clearTimeout(timer)
+  }, [completed, favorites, syncConfig])
 
   const totalStats = useMemo(() => {
     if (!data) return { total: 0, done: 0, p1Total: 0, p1Done: 0 }
@@ -318,6 +410,18 @@ export default function App() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <button
+              className={`btn ${syncConfig.token ? 'btn-success' : ''}`}
+              onClick={() => setSyncOpen(true)}
+              title="Sincronizar progresso entre dispositivos"
+            >
+              <Cloud size={16} />
+              {syncStatus === 'syncing'
+                ? 'Sincronizando...'
+                : syncConfig.token
+                  ? 'Sincronizado'
+                  : 'Sincronizar'}
+            </button>
             <button className="btn btn-accent" onClick={() => setStrategyOpen(true)}>
               <Target size={16} /> Estratégia FGV
             </button>
@@ -521,6 +625,41 @@ export default function App() {
 
       <AudioPlayerBar speech={speech} autoAdvance={autoAdvance} setAutoAdvance={setAutoAdvance} />
       <StrategyModal open={strategyOpen} onClose={() => setStrategyOpen(false)} />
+      <SyncModal
+        open={syncOpen}
+        onClose={() => setSyncOpen(false)}
+        syncConfig={syncConfig}
+        syncStatus={syncStatus}
+        syncError={syncError}
+        lastSyncedAt={lastSyncedAt}
+        onConnect={(newCfg) => {
+          setSyncConfig(newCfg)
+          performSync(newCfg, false)
+        }}
+        onDisconnect={() => {
+          setSyncConfig({ token: '', gistId: '' })
+          setSyncStatus('idle')
+          setSyncError('')
+        }}
+        onSyncNow={() => performSync(syncConfig, false)}
+        onExportJson={() => {
+          const blob = new Blob(
+            [JSON.stringify({ completed, favorites, exportedAt: new Date().toISOString() }, null, 2)],
+            { type: 'application/json' },
+          )
+          const url = URL.createObjectURL(blob)
+          const a = document.createElement('a')
+          a.href = url
+          a.download = 'oab-lei-seca-progresso.json'
+          a.click()
+          URL.revokeObjectURL(url)
+        }}
+        onImportJson={(parsed) => {
+          if (parsed?.completed) setCompleted((prev) => ({ ...prev, ...parsed.completed }))
+          if (parsed?.favorites) setFavorites((prev) => ({ ...prev, ...parsed.favorites }))
+          alert('Progresso importado com sucesso!')
+        }}
+      />
     </div>
   )
 }
