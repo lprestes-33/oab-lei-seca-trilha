@@ -228,6 +228,10 @@ input, select {
   background: var(--bg-card);
 }
 
+.btn svg {
+  flex-shrink: 0;
+}
+
 .btn:hover {
   background: var(--bg-hover);
 }
