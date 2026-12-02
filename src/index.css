@@ -45,32 +45,7 @@ input, select {
 .app-shell {
   display: grid;
   grid-template-columns: 310px 1fr;
-  min-height: 100vh;
-}
-
-@media (max-width: 960px) {
-  .app-shell {
-    grid-template-columns: 1fr;
-  }
-  .sidebar {
-    position: fixed;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    z-index: 50;
-    width: 300px;
-    transform: translateX(-100%);
-    transition: transform 0.22s ease;
-  }
-  .sidebar.open {
-    transform: translateX(0);
-  }
-  .mobile-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 40;
-  }
+  min-height: 100dvh;
 }
 
 .sidebar {
@@ -81,9 +56,41 @@ input, select {
   flex-direction: column;
   gap: 16px;
   overflow-y: auto;
-  max-height: 100vh;
+  max-height: 100dvh;
   position: sticky;
   top: 0;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    display: block;
+    min-height: 100dvh;
+  }
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    height: 100dvh;
+    max-height: 100dvh;
+    z-index: 50;
+    width: min(300px, 85vw);
+    padding-top: calc(20px + env(safe-area-inset-top));
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 40;
+  }
+  .main {
+    padding-top: calc(16px + env(safe-area-inset-top));
+  }
 }
 
 .brand {
