@@ -1,0 +1,266 @@
+[
+  {
+    "chunk_id": 0,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_000_estatuto_oab.json",
+    "section": "estatuto_oab",
+    "count": 40
+  },
+  {
+    "chunk_id": 1,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_001_estatuto_oab.json",
+    "section": "estatuto_oab",
+    "count": 31
+  },
+  {
+    "chunk_id": 2,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_002_codigo_etica.json",
+    "section": "codigo_etica",
+    "count": 40
+  },
+  {
+    "chunk_id": 3,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_003_codigo_etica.json",
+    "section": "codigo_etica",
+    "count": 32
+  },
+  {
+    "chunk_id": 4,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_004_regulamento_oab.json",
+    "section": "regulamento_oab",
+    "count": 40
+  },
+  {
+    "chunk_id": 5,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_005_regulamento_oab.json",
+    "section": "regulamento_oab",
+    "count": 40
+  },
+  {
+    "chunk_id": 6,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_006_regulamento_oab.json",
+    "section": "regulamento_oab",
+    "count": 40
+  },
+  {
+    "chunk_id": 7,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_007_regulamento_oab.json",
+    "section": "regulamento_oab",
+    "count": 27
+  },
+  {
+    "chunk_id": 8,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_008_constituicao_federal.json",
+    "section": "constituicao_federal",
+    "count": 40
+  },
+  {
+    "chunk_id": 9,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_009_constituicao_federal.json",
+    "section": "constituicao_federal",
+    "count": 21
+  },
+  {
+    "chunk_id": 10,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_010_codigo_penal.json",
+    "section": "codigo_penal",
+    "count": 40
+  },
+  {
+    "chunk_id": 11,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_011_codigo_penal.json",
+    "section": "codigo_penal",
+    "count": 40
+  },
+  {
+    "chunk_id": 12,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_012_codigo_penal.json",
+    "section": "codigo_penal",
+    "count": 40
+  },
+  {
+    "chunk_id": 13,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_013_codigo_penal.json",
+    "section": "codigo_penal",
+    "count": 40
+  },
+  {
+    "chunk_id": 14,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_014_codigo_penal.json",
+    "section": "codigo_penal",
+    "count": 32
+  },
+  {
+    "chunk_id": 15,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_015_cpp.json",
+    "section": "cpp",
+    "count": 40
+  },
+  {
+    "chunk_id": 16,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_016_cpp.json",
+    "section": "cpp",
+    "count": 40
+  },
+  {
+    "chunk_id": 17,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_017_cpp.json",
+    "section": "cpp",
+    "count": 40
+  },
+  {
+    "chunk_id": 18,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_018_cpp.json",
+    "section": "cpp",
+    "count": 40
+  },
+  {
+    "chunk_id": 19,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_019_cpp.json",
+    "section": "cpp",
+    "count": 40
+  },
+  {
+    "chunk_id": 20,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_020_cpp.json",
+    "section": "cpp",
+    "count": 40
+  },
+  {
+    "chunk_id": 21,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_021_clt_trabalho.json",
+    "section": "clt_trabalho",
+    "count": 40
+  },
+  {
+    "chunk_id": 22,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_022_clt_trabalho.json",
+    "section": "clt_trabalho",
+    "count": 40
+  },
+  {
+    "chunk_id": 23,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_023_clt_trabalho.json",
+    "section": "clt_trabalho",
+    "count": 40
+  },
+  {
+    "chunk_id": 24,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_024_clt_trabalho.json",
+    "section": "clt_trabalho",
+    "count": 9
+  },
+  {
+    "chunk_id": 25,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_025_clt_processo_trabalho.json",
+    "section": "clt_processo_trabalho",
+    "count": 40
+  },
+  {
+    "chunk_id": 26,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_026_clt_processo_trabalho.json",
+    "section": "clt_processo_trabalho",
+    "count": 40
+  },
+  {
+    "chunk_id": 27,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_027_clt_processo_trabalho.json",
+    "section": "clt_processo_trabalho",
+    "count": 40
+  },
+  {
+    "chunk_id": 28,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_028_clt_processo_trabalho.json",
+    "section": "clt_processo_trabalho",
+    "count": 38
+  },
+  {
+    "chunk_id": 29,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_029_ctn.json",
+    "section": "ctn",
+    "count": 40
+  },
+  {
+    "chunk_id": 30,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_030_ctn.json",
+    "section": "ctn",
+    "count": 3
+  },
+  {
+    "chunk_id": 31,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_031_codigo_civil.json",
+    "section": "codigo_civil",
+    "count": 40
+  },
+  {
+    "chunk_id": 32,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_032_codigo_civil.json",
+    "section": "codigo_civil",
+    "count": 40
+  },
+  {
+    "chunk_id": 33,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_033_codigo_civil.json",
+    "section": "codigo_civil",
+    "count": 40
+  },
+  {
+    "chunk_id": 34,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_034_codigo_civil.json",
+    "section": "codigo_civil",
+    "count": 40
+  },
+  {
+    "chunk_id": 35,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_035_codigo_civil.json",
+    "section": "codigo_civil",
+    "count": 24
+  },
+  {
+    "chunk_id": 36,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_036_codigo_civil_empresarial.json",
+    "section": "codigo_civil_empresarial",
+    "count": 40
+  },
+  {
+    "chunk_id": 37,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_037_codigo_civil_empresarial.json",
+    "section": "codigo_civil_empresarial",
+    "count": 40
+  },
+  {
+    "chunk_id": 38,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_038_codigo_civil_empresarial.json",
+    "section": "codigo_civil_empresarial",
+    "count": 26
+  },
+  {
+    "chunk_id": 39,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_039_cpc.json",
+    "section": "cpc",
+    "count": 40
+  },
+  {
+    "chunk_id": 40,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_040_cpc.json",
+    "section": "cpc",
+    "count": 40
+  },
+  {
+    "chunk_id": 41,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_041_cpc.json",
+    "section": "cpc",
+    "count": 40
+  },
+  {
+    "chunk_id": 42,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_042_cpc.json",
+    "section": "cpc",
+    "count": 40
+  },
+  {
+    "chunk_id": 43,
+    "file": "C:\\Users\\luan-\\.gemini\\antigravity\\scratch\\oab-lei-seca-trilha\\scripts\\chunks\\chunk_043_cpc.json",
+    "section": "cpc",
+    "count": 1
+  }
+]

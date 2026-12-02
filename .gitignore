@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+scripts/raw_laws
+scripts/chunks
+scripts/enriched
